@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nethealth"
+version = "0.1.0"
+description = "BGP, OSPF and routing table health checks for Cisco IOS, driven by an intent file"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Naga Sai Kakumanu"}]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+live = ["netmiko>=4.0"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+nethealth = "nethealth.cli:main"
+
+[tool.setuptools]
+packages = ["nethealth"]

@@ -1,0 +1,14 @@
+IP routing table name is default (0x0)
+IP routing table maximum-paths is 32
+Route Source    Networks    Subnets     Replicates  Overhead    Memory (bytes)
+application     0           0           0           0           0
+connected       0           4           0           384         1216
+static          1           0           0           96          304
+local           0           4           0           0           1216
+ospf 1          0           6           0           576         1824
+  Intra-area: 6 Inter-area: 0 External-1: 0 External-2: 0
+  NSSA External-1: 0 NSSA External-2: 0
+bgp 65001       150         112         0           25152       79600
+  External: 250 Internal: 12 Local: 0
+internal        3                                               1356
+Total           151         126         0           26208       85516

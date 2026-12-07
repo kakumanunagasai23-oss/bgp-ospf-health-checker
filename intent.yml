@@ -1,0 +1,48 @@
+# The expected state of the lab. nethealth compares live (or saved)
+# show output against this file.
+defaults:
+  bgp_min_uptime: 300            # seconds; a newer session is flagged as a possible flap
+  report_unexpected_neighbors: true
+
+devices:
+  core-rtr-01:
+    host: 192.0.2.11             # documentation range, replace with your lab
+    device_type: cisco_ios
+    bgp:
+      - neighbor: 10.255.0.2     # iBGP to edge-rtr-01 over loopbacks
+        remote_as: 65001
+        min_prefixes: 10
+      - neighbor: 172.16.0.1     # eBGP to ISP-A
+        remote_as: 65100
+        min_prefixes: 200
+    ospf:
+      - neighbor_id: 10.255.0.2
+        interface: GigabitEthernet0/0
+      - neighbor_id: 10.255.0.3
+        interface: GigabitEthernet0/1
+    routes:
+      ospf: 5
+      bgp: 200
+      connected: 4
+
+  edge-rtr-01:
+    host: 192.0.2.12
+    device_type: cisco_ios
+    bgp:
+      - neighbor: 10.255.0.1
+        remote_as: 65001
+        min_prefixes: 10
+      - neighbor: 172.16.0.5     # eBGP to ISP-B
+        remote_as: 65200
+        min_prefixes: 200
+      - neighbor: 172.16.0.9     # eBGP to a partner
+        remote_as: 65300
+        min_prefixes: 5
+    ospf:
+      - neighbor_id: 10.255.0.1
+        interface: GigabitEthernet0/0
+      - neighbor_id: 10.255.0.4
+        interface: GigabitEthernet0/2
+    routes:
+      ospf: 5
+      bgp: 200
